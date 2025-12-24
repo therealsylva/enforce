@@ -1,0 +1,21 @@
+[package]
+name = "enforce"
+version = "0.1.0"
+edition = "2021"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"
+opt-level = 3
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+sysinfo = "0.30"
+chrono = "0.4"
+
+[target.'cfg(unix)'.dependencies]
+
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["winbase", "processthreadsapi"] }
